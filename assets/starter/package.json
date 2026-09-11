@@ -1,0 +1,20 @@
+{
+  "name": "configured-mortgage-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node build/site.mjs",
+    "preview": "node build/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node build/check.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "vite": "6.4.3"
+  }
+}

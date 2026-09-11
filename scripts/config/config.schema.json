@@ -1,0 +1,1301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mortgagewebsitebuilder/config.schema.json",
+  "title": "Mortgage Website Builder site configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "synthetic",
+    "brand",
+    "company",
+    "professionals",
+    "primaryProfessionalId",
+    "domain",
+    "languages",
+    "contact",
+    "privacy",
+    "content",
+    "lead",
+    "ai",
+    "measurement",
+    "compliance",
+    "deployment"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "personal",
+        "team",
+        "loan-officer"
+      ]
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "tokens",
+        "hero",
+        "tagline"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "primary",
+            "accent",
+            "background",
+            "text",
+            "fontFamily",
+            "headingFontFamily"
+          ],
+          "properties": {
+            "primary": {
+              "$ref": "#/$defs/text"
+            },
+            "accent": {
+              "$ref": "#/$defs/text"
+            },
+            "background": {
+              "$ref": "#/$defs/text"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            },
+            "fontFamily": {
+              "$ref": "#/$defs/text"
+            },
+            "headingFontFamily": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "hero": {
+          "$ref": "#/$defs/localized"
+        },
+        "tagline": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "nmls"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "nmls": {
+          "$ref": "#/$defs/text"
+        },
+        "legalName": {
+          "$ref": "#/$defs/text"
+        },
+        "branchNmls": {
+          "$ref": "#/$defs/text"
+        },
+        "address": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "line1",
+            "line2",
+            "city",
+            "region",
+            "postalCode",
+            "country"
+          ],
+          "properties": {
+            "line1": {
+              "$ref": "#/$defs/text"
+            },
+            "line2": {
+              "$ref": "#/$defs/optionalText"
+            },
+            "city": {
+              "$ref": "#/$defs/text"
+            },
+            "region": {
+              "$ref": "#/$defs/text"
+            },
+            "postalCode": {
+              "$ref": "#/$defs/text"
+            },
+            "country": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    },
+    "professionals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/professional"
+      }
+    },
+    "primaryProfessionalId": {
+      "$ref": "#/$defs/id"
+    },
+    "domain": {
+      "$ref": "#/$defs/text"
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "en",
+          "es"
+        ]
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "email",
+        "phone",
+        "bookingUrl"
+      ],
+      "properties": {
+        "email": {
+          "$ref": "#/$defs/text"
+        },
+        "phone": {
+          "$ref": "#/$defs/text"
+        },
+        "bookingUrl": {
+          "$ref": "#/$defs/optionalText"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contactName",
+        "email",
+        "phone",
+        "notice"
+      ],
+      "properties": {
+        "contactName": {
+          "$ref": "#/$defs/text"
+        },
+        "email": {
+          "$ref": "#/$defs/text"
+        },
+        "phone": {
+          "$ref": "#/$defs/text"
+        },
+        "notice": {
+          "$ref": "#/$defs/localized"
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "programs",
+        "reviews",
+        "claims",
+        "media"
+      ],
+      "properties": {
+        "programs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "$ref": "#/$defs/localized"
+              },
+              "description": {
+                "$ref": "#/$defs/localized"
+              }
+            }
+          }
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "author",
+              "text",
+              "sourceUrl",
+              "rating",
+              "publishedAt",
+              "relationship"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "author": {
+                "$ref": "#/$defs/text"
+              },
+              "text": {
+                "$ref": "#/$defs/localized"
+              },
+              "sourceUrl": {
+                "$ref": "#/$defs/text"
+              },
+              "rating": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "publishedAt": {
+                "$ref": "#/$defs/text"
+              },
+              "relationship": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text",
+              "sourceUrl"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "text": {
+                "$ref": "#/$defs/localized"
+              },
+              "sourceUrl": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "src",
+              "alt",
+              "rights"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "kind": {
+                "enum": [
+                  "image",
+                  "video",
+                  "audio"
+                ]
+              },
+              "src": {
+                "$ref": "#/$defs/text"
+              },
+              "alt": {
+                "$ref": "#/$defs/localized"
+              },
+              "rights": {
+                "$ref": "#/$defs/text"
+              },
+              "poster": {
+                "$ref": "#/$defs/text"
+              },
+              "captions": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "en": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "es": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "teamPhotos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "src",
+              "alt",
+              "rights"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "kind": {
+                "enum": [
+                  "image",
+                  "video",
+                  "audio"
+                ]
+              },
+              "src": {
+                "$ref": "#/$defs/text"
+              },
+              "alt": {
+                "$ref": "#/$defs/localized"
+              },
+              "rights": {
+                "$ref": "#/$defs/text"
+              },
+              "poster": {
+                "$ref": "#/$defs/text"
+              },
+              "captions": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "en": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "es": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "reviewSources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "platform",
+              "url",
+              "verifiedAt",
+              "expiresAt"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "platform": {
+                "$ref": "#/$defs/text"
+              },
+              "url": {
+                "$ref": "#/$defs/text"
+              },
+              "verifiedAt": {
+                "$ref": "#/$defs/text"
+              },
+              "expiresAt": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "approvedStats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "value",
+              "sourceUrl"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "$ref": "#/$defs/localized"
+              },
+              "value": {
+                "$ref": "#/$defs/text"
+              },
+              "sourceUrl": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "articles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "topic",
+              "marketId",
+              "featured"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "$ref": "#/$defs/localized"
+              },
+              "topic": {
+                "$ref": "#/$defs/id"
+              },
+              "marketId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "featured": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "src",
+                  "alt",
+                  "width",
+                  "height",
+                  "context",
+                  "placeholder",
+                  "provenance",
+                  "responsive",
+                  "social"
+                ],
+                "properties": {
+                  "src": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "alt": {
+                    "$ref": "#/$defs/localized"
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 16000
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 16000
+                  },
+                  "context": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "placeholder": {
+                    "type": "boolean"
+                  },
+                  "provenance": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "method",
+                      "source",
+                      "reviewed"
+                    ],
+                    "properties": {
+                      "method": {
+                        "enum": [
+                          "generated",
+                          "owned",
+                          "licensed",
+                          "inherited"
+                        ]
+                      },
+                      "source": {
+                        "$ref": "#/$defs/text"
+                      },
+                      "reviewed": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "responsive": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "src",
+                        "width",
+                        "height"
+                      ],
+                      "properties": {
+                        "src": {
+                          "$ref": "#/$defs/text"
+                        },
+                        "width": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 16000
+                        },
+                        "height": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 16000
+                        }
+                      }
+                    },
+                    "minItems": 2
+                  },
+                  "social": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "src",
+                      "width",
+                      "height",
+                      "context"
+                    ],
+                    "properties": {
+                      "src": {
+                        "$ref": "#/$defs/text"
+                      },
+                      "width": {
+                        "type": "number",
+                        "minimum": 1,
+                        "maximum": 16000
+                      },
+                      "height": {
+                        "type": "number",
+                        "minimum": 1,
+                        "maximum": 16000
+                      },
+                      "context": {
+                        "$ref": "#/$defs/id"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "defaultRecipient",
+        "rules",
+        "allowedRecipients"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "defaultRecipient": {
+          "$ref": "#/$defs/text"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "recipient"
+            ],
+            "properties": {
+              "topic": {
+                "enum": [
+                  "buy",
+                  "refinance",
+                  "va",
+                  "invest",
+                  "question",
+                  "realtor",
+                  "team"
+                ]
+              },
+              "locale": {
+                "enum": [
+                  "en",
+                  "es"
+                ]
+              },
+              "professionalId": {
+                "$ref": "#/$defs/id"
+              },
+              "recipient": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "allowedRecipients": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "displayName",
+        "persona",
+        "model",
+        "knowledge",
+        "prohibitedClaims"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "displayName": {
+          "$ref": "#/$defs/text"
+        },
+        "persona": {
+          "$ref": "#/$defs/text"
+        },
+        "model": {
+          "$ref": "#/$defs/optionalText"
+        },
+        "knowledge": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "text",
+              "url",
+              "verifiedAt",
+              "expiresAt"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "$ref": "#/$defs/localized"
+              },
+              "text": {
+                "$ref": "#/$defs/localized"
+              },
+              "url": {
+                "$ref": "#/$defs/text"
+              },
+              "verifiedAt": {
+                "$ref": "#/$defs/text"
+              },
+              "expiresAt": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "prohibitedClaims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "measurementId",
+        "propertyId",
+        "searchConsole",
+        "consent"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "measurementId": {
+          "$ref": "#/$defs/optionalText"
+        },
+        "propertyId": {
+          "$ref": "#/$defs/optionalText"
+        },
+        "searchConsole": {
+          "$ref": "#/$defs/optionalText"
+        },
+        "consent": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "analyticsStorage",
+            "adStorage",
+            "adUserData",
+            "adPersonalization",
+            "approved"
+          ],
+          "properties": {
+            "analyticsStorage": {
+              "enum": [
+                "denied",
+                "granted"
+              ]
+            },
+            "adStorage": {
+              "enum": [
+                "denied",
+                "granted"
+              ]
+            },
+            "adUserData": {
+              "enum": [
+                "denied",
+                "granted"
+              ]
+            },
+            "adPersonalization": {
+              "enum": [
+                "denied",
+                "granted"
+              ]
+            },
+            "approved": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "equalHousing",
+        "disclosures",
+        "evidence",
+        "review"
+      ],
+      "properties": {
+        "equalHousing": {
+          "$ref": "#/$defs/localized"
+        },
+        "disclosures": {
+          "$ref": "#/$defs/localized"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "subject",
+              "status",
+              "source",
+              "verifiedAt",
+              "expiresAt",
+              "reviewer"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "subject": {
+                "$ref": "#/$defs/text"
+              },
+              "status": {
+                "enum": [
+                  "verified",
+                  "pending",
+                  "rejected"
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/text"
+              },
+              "verifiedAt": {
+                "$ref": "#/$defs/text"
+              },
+              "expiresAt": {
+                "$ref": "#/$defs/text"
+              },
+              "reviewer": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decision",
+            "reviewer",
+            "role",
+            "sourceCommit",
+            "domain",
+            "configDigest"
+          ],
+          "properties": {
+            "decision": {
+              "enum": [
+                "PENDING",
+                "APPROVED",
+                "REJECTED",
+                "CHANGES_REQUIRED"
+              ]
+            },
+            "reviewer": {
+              "$ref": "#/$defs/text"
+            },
+            "role": {
+              "$ref": "#/$defs/text"
+            },
+            "sourceCommit": {
+              "$ref": "#/$defs/text"
+            },
+            "domain": {
+              "$ref": "#/$defs/text"
+            },
+            "configDigest": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "requiredStateDisclosures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "text",
+              "professionalIds"
+            ],
+            "properties": {
+              "state": {
+                "$ref": "#/$defs/text"
+              },
+              "text": {
+                "$ref": "#/$defs/localized"
+              },
+              "professionalIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "siteId"
+      ],
+      "properties": {
+        "siteId": {
+          "$ref": "#/$defs/text"
+        },
+        "preview": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "domain",
+            "siteId"
+          ],
+          "properties": {
+            "domain": {
+              "$ref": "#/$defs/text"
+            },
+            "siteId": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "production": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "domain",
+            "siteId"
+          ],
+          "properties": {
+            "domain": {
+              "$ref": "#/$defs/text"
+            },
+            "siteId": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    },
+    "migration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceIdentities",
+        "sourceDomains"
+      ],
+      "properties": {
+        "sourceIdentities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "sourceDomains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "nmls": {
+          "$ref": "#/$defs/optionalText"
+        },
+        "legalName": {
+          "$ref": "#/$defs/optionalText"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "services"
+      ],
+      "properties": {
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "required",
+              "serverOnly",
+              "envVars",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "serverOnly": {
+                "type": "boolean"
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                }
+              },
+              "status": {
+                "enum": [
+                  "unconfigured",
+                  "configured",
+                  "verified"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primaryMarketId",
+        "markets"
+      ],
+      "properties": {
+        "primaryMarketId": {
+          "$ref": "#/$defs/id"
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "weight"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "$ref": "#/$defs/localized"
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 100
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30000
+    },
+    "optionalText": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 30000
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "es"
+      ],
+      "properties": {
+        "en": {
+          "$ref": "#/$defs/text"
+        },
+        "es": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "professional": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "title",
+        "nmls",
+        "states",
+        "phone",
+        "email",
+        "applicationUrl",
+        "bio",
+        "headshot",
+        "socials"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "nmls": {
+          "$ref": "#/$defs/text"
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "phone": {
+          "$ref": "#/$defs/text"
+        },
+        "email": {
+          "$ref": "#/$defs/text"
+        },
+        "applicationUrl": {
+          "$ref": "#/$defs/text"
+        },
+        "bio": {
+          "$ref": "#/$defs/localized"
+        },
+        "headshot": {
+          "$ref": "#/$defs/optionalText"
+        },
+        "socials": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "facebook": {
+              "$ref": "#/$defs/text"
+            },
+            "instagram": {
+              "$ref": "#/$defs/text"
+            },
+            "linkedin": {
+              "$ref": "#/$defs/text"
+            },
+            "youtube": {
+              "$ref": "#/$defs/text"
+            },
+            "tiktok": {
+              "$ref": "#/$defs/text"
+            },
+            "x": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "legalName": {
+          "$ref": "#/$defs/text"
+        },
+        "branchNmls": {
+          "$ref": "#/$defs/text"
+        },
+        "textPhone": {
+          "$ref": "#/$defs/text"
+        },
+        "approvedServiceAreas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "address": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "line1",
+            "line2",
+            "city",
+            "region",
+            "postalCode",
+            "country"
+          ],
+          "properties": {
+            "line1": {
+              "$ref": "#/$defs/text"
+            },
+            "line2": {
+              "$ref": "#/$defs/optionalText"
+            },
+            "city": {
+              "$ref": "#/$defs/text"
+            },
+            "region": {
+              "$ref": "#/$defs/text"
+            },
+            "postalCode": {
+              "$ref": "#/$defs/text"
+            },
+            "country": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "shortBio": {
+          "$ref": "#/$defs/localized"
+        },
+        "longBio": {
+          "$ref": "#/$defs/localized"
+        },
+        "specialties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "positioning": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "va",
+              "investor",
+              "first-buyer",
+              "realtor",
+              "recruiting",
+              "purchase",
+              "refinance"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

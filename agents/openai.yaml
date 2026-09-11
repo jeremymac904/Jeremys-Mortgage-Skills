@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mortgage Website Builder"
+  short_description: "Build premium mortgage sites with isolated identities"
+  default_prompt: "Use $mortgagewebsitebuilder to build this mortgage website from its verified site configuration."
+policy:
+  allow_implicit_invocation: true

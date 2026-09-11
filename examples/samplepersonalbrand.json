@@ -1,0 +1,188 @@
+{
+  "mode": "personal",
+  "synthetic": true,
+  "brand": {
+    "name": "Avery Harbor",
+    "tokens": {
+      "primary": "#173738",
+      "accent": "#9a512d",
+      "background": "#FAF7F0",
+      "text": "#173738",
+      "fontFamily": "DM Sans, sans-serif",
+      "headingFontFamily": "Cormorant Garamond, serif"
+    },
+    "hero": {
+      "en": "Your next home starts with a conversation.",
+      "es": "Tu pr\u00f3ximo hogar comienza con una conversaci\u00f3n."
+    },
+    "tagline": "Synthetic review site"
+  },
+  "company": {
+    "name": "Demo Lending Cooperative",
+    "nmls": "TEST-CO-0099"
+  },
+  "professionals": [
+    {
+      "id": "avery-harbor",
+      "name": "Avery Harbor",
+      "title": "Synthetic loan officer",
+      "nmls": "TEST-LO-0007",
+      "states": [
+        "DEMO"
+      ],
+      "phone": "+12025550146",
+      "email": "avery@example.invalid",
+      "applicationUrl": "https://apply.example.invalid/avery-harbor",
+      "bio": {
+        "en": "Avery Harbor is a synthetic review profile. Biography requires approved input.",
+        "es": "Avery Harbor es un perfil sint\u00e9tico de revisi\u00f3n. La biograf\u00eda requiere informaci\u00f3n aprobada."
+      },
+      "headshot": null,
+      "socials": {}
+    }
+  ],
+  "primaryProfessionalId": "avery-harbor",
+  "domain": "harbor.example.invalid",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "contact": {
+    "email": "avery@example.invalid",
+    "phone": "+12025550146",
+    "bookingUrl": null
+  },
+  "privacy": {
+    "contactName": "Synthetic privacy contact",
+    "email": "avery@example.invalid",
+    "phone": "+12025550146",
+    "notice": {
+      "en": "HUMAN_INPUT_REQUIRED",
+      "es": "HUMAN_INPUT_REQUIRED"
+    }
+  },
+  "content": {
+    "programs": [
+      {
+        "id": "va",
+        "title": {
+          "en": "VA loan questions",
+          "es": "Preguntas sobre pr\u00e9stamos VA"
+        },
+        "description": {
+          "en": "Prepare general questions for a conversation. Program details require approved source material.",
+          "es": "Prepara preguntas generales para una conversaci\u00f3n. Los detalles del programa requieren fuentes aprobadas."
+        }
+      },
+      {
+        "id": "investor",
+        "title": {
+          "en": "Investor conversations",
+          "es": "Conversaciones para inversionistas"
+        },
+        "description": {
+          "en": "Organize questions about your next property project.",
+          "es": "Organiza preguntas sobre tu pr\u00f3ximo proyecto inmobiliario."
+        }
+      },
+      {
+        "id": "first-buyer",
+        "title": {
+          "en": "Your first home conversation",
+          "es": "Tu primera conversaci\u00f3n sobre vivienda"
+        },
+        "description": {
+          "en": "Explore which questions to ask as you prepare for a first home.",
+          "es": "Explora qu\u00e9 preguntas hacer mientras te preparas para tu primera vivienda."
+        }
+      }
+    ],
+    "reviews": [],
+    "claims": [],
+    "media": [],
+    "articles": []
+  },
+  "lead": {
+    "enabled": true,
+    "defaultRecipient": "avery@example.invalid",
+    "rules": [],
+    "allowedRecipients": [
+      "avery@example.invalid"
+    ]
+  },
+  "ai": {
+    "enabled": false,
+    "displayName": "Harbor review assistant",
+    "persona": "Clearly identify as an AI assistant. Provide education from approved sources only. Refer personal decisions to a human; never send an inquiry autonomously.",
+    "model": null,
+    "knowledge": [],
+    "prohibitedClaims": [
+      "Personal qualification or approval decisions",
+      "Current rates, APRs or guarantees",
+      "Licensing or state availability without current evidence",
+      "Claims that an inquiry was sent by chat"
+    ]
+  },
+  "measurement": {
+    "enabled": false,
+    "measurementId": null,
+    "propertyId": null,
+    "searchConsole": null,
+    "consent": null
+  },
+  "compliance": {
+    "equalHousing": {
+      "en": "HUMAN_INPUT_REQUIRED",
+      "es": "HUMAN_INPUT_REQUIRED"
+    },
+    "disclosures": {
+      "en": "HUMAN_INPUT_REQUIRED",
+      "es": "HUMAN_INPUT_REQUIRED"
+    },
+    "evidence": [],
+    "review": {
+      "decision": "PENDING",
+      "reviewer": "HUMAN_INPUT_REQUIRED",
+      "role": "HUMAN_INPUT_REQUIRED",
+      "sourceCommit": "HUMAN_INPUT_REQUIRED",
+      "domain": "HUMAN_INPUT_REQUIRED",
+      "configDigest": "HUMAN_INPUT_REQUIRED"
+    }
+  },
+  "deployment": {
+    "siteId": "HUMAN_INPUT_REQUIRED"
+  },
+  "migration": {
+    "sourceIdentities": [],
+    "sourceDomains": []
+  },
+  "geography": {
+    "primaryMarketId": "harbor",
+    "markets": [
+      {
+        "id": "harbor",
+        "label": {
+          "en": "Harbor metro",
+          "es": "Metro del puerto"
+        },
+        "weight": 55
+      },
+      {
+        "id": "coastal",
+        "label": {
+          "en": "Coastal region",
+          "es": "Regi\u00f3n costera"
+        },
+        "weight": 35
+      },
+      {
+        "id": "inland",
+        "label": {
+          "en": "Inland region",
+          "es": "Regi\u00f3n interior"
+        },
+        "weight": 10
+      }
+    ]
+  }
+}
